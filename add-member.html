@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Team Member - Royaltech Solutions</title>
+    <script>if(localStorage.getItem("daynight-theme")==="carbon"){document.documentElement.classList.add("carbon");}</script>
+    <script>
+        // Check if user is logged in - redirect to login if not
+        if (!localStorage.getItem('rtq_currentUser')) {
+            window.location.href = 'login.html';
+        }
+    </script>
+    <link rel="stylesheet" href="templatemo-daynight-style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Navigation -->
+        <nav class="top-nav">
+            <div class="nav-container">
+                <div class="nav-left">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                        </div>
+                        Royaltech Solutions
+                    </a>
+                </div>
+                <div class="nav-right">
+                    <button class="btn-logout" title="Logout" onclick="Auth.logout()" style="background: none; border: none; cursor: pointer; padding: 0; display: flex; align-items: center;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                            <polyline points="16 17 21 12 16 7"/>
+                            <line x1="21" y1="12" x2="9" y2="12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="greeting">Add Team Member</h1>
+                <p class="greeting-sub">Create a new team member profile</p>
+            </div>
+
+            <div style="max-width: 600px; margin: 0 auto;">
+                <div class="card">
+                    <div id="success-message" style="padding: 1rem; margin-bottom: 1rem; background: #d1fae5; border: 1px solid #6ee7b7; border-radius: 8px; color: #065f46; display: none;">✓ Team member added successfully!</div>
+                    
+                    <form onsubmit="handleAddMember(event)">
+                        <div class="form-group">
+                            <label class="form-label">First Name <span style="color: #e74c3c;">*</span></label>
+                            <input type="text" id="addFirstName" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Last Name <span style="color: #e74c3c;">*</span></label>
+                            <input type="text" id="addLastName" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Email Address <span style="color: #e74c3c;">*</span></label>
+                            <input type="email" id="addEmail" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Job Title <span style="color: #e74c3c;">*</span></label>
+                            <input type="text" id="addJobTitle" class="form-input" placeholder="e.g., Network Engineer" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Bio</label>
+                            <textarea id="addBio" class="form-input" style="min-height: 100px; resize: vertical;" placeholder="Tell us about this team member..."></textarea>
+                        </div>
+
+                        <div id="error-message" style="padding: 1rem; margin-bottom: 1rem; background: #fee; border: 1px solid #fcc; border-radius: 8px; color: #c00; display: none;"></div>
+
+                        <div style="display: flex; gap: 1rem;">
+                            <button type="submit" class="btn btn-primary">Add Member</button>
+                            <a href="index.html" class="btn btn-secondary" style="text-decoration: none; text-align: center;">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Royaltech Solutions</p>
+        </footer>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        // Handle add team member
+        function handleAddMember(event) {
+            event.preventDefault();
+
+            const firstName = document.getElementById('addFirstName').value.trim();
+            const lastName = document.getElementById('addLastName').value.trim();
+            const email = document.getElementById('addEmail').value.trim();
+            const jobTitle = document.getElementById('addJobTitle').value.trim();
+            const bio = document.getElementById('addBio').value.trim();
+
+            const errorDiv = document.getElementById('error-message');
+            errorDiv.style.display = 'none';
+
+            // Validation
+            if (!firstName) {
+                errorDiv.textContent = 'First name is required';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            if (!lastName) {
+                errorDiv.textContent = 'Last name is required';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            if (!email) {
+                errorDiv.textContent = 'Email is required';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            if (!Auth.validateEmail(email)) {
+                errorDiv.textContent = 'Invalid email format';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            if (!jobTitle) {
+                errorDiv.textContent = 'Job title is required';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            // Generate automatic username and password
+            const username = firstName.toLowerCase() + Math.random().toString(36).substr(2, 5);
+            const password = Math.random().toString(36).substr(2, 8);
+
+            // Add new user
+            const users = Auth.getAllUsers();
+            const newUser = {
+                id: Date.now(),
+                firstName,
+                lastName,
+                email,
+                username,
+                password,
+                jobTitle,
+                bio: bio || 'Royaltech team member',
+                createdAt: new Date().toISOString()
+            };
+
+            users.push(newUser);
+            
+            if (Auth.saveUsers(users)) {
+                // Show success message
+                const successMsg = document.getElementById('success-message');
+                successMsg.style.display = 'block';
+
+                // Reset form
+                document.querySelector('form').reset();
+
+                // Redirect to dashboard after 2 seconds
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+            } else {
+                errorDiv.textContent = 'Failed to add team member';
+                errorDiv.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

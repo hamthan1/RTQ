@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Service Note - Royaltech Solutions</title>
+    <script>if(localStorage.getItem("daynight-theme")==="carbon"){document.documentElement.classList.add("carbon");}</script>
+    <link rel="stylesheet" href="templatemo-daynight-style.css">
+    <style>
+        .form-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .form-section h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .form-group label .required {
+            color: #e74c3c;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="date"],
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group input[type="email"]:focus,
+        .form-group input[type="date"]:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 0.75rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--accent);
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-color);
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            color: var(--text-primary);
+            font-size: 1.8rem;
+        }
+
+        .page-header a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .page-header a:hover {
+            text-decoration: underline;
+        }
+
+        .success-message {
+            padding: 1rem;
+            background: #d4edda;
+            color: #155724;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay"></div>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-header">
+            <a href="index.html" class="logo"><div class="logo-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></div>Royaltech Solutions</a>
+            <button class="mobile-menu-close" onclick="closeMobileMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        </div>
+        <nav class="mobile-menu-nav">
+            <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+            <a href="projects.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Projects</a>
+            <a href="analytics.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Analytics</a>
+            <a href="settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</a>
+        </nav>
+        <div class="mobile-menu-footer"><a href="login.html" class="mobile-logout-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Logout</a>
+            <div class="theme-toggle">
+                <button class="theme-btn theme-btn-snow active" onclick="setTheme('snow')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
+                <button class="theme-btn theme-btn-carbon" onclick="setTheme('carbon')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Top Navigation -->
+        <nav class="top-nav">
+            <div class="nav-container">
+                <div class="nav-left">
+                    <a href="index.html" class="logo"><div class="logo-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></div>Royaltech Solutions</a>
+                    <div class="nav-menu">
+                        <div class="nav-item"><a href="index.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a></div>
+                        <div class="nav-item"><a href="projects.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Projects</a></div>
+                        <div class="nav-item"><a href="analytics.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Analytics</a></div>
+                        <div class="nav-item"><a href="settings.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</a></div>
+                    </div>
+                </div>
+                <div class="nav-right">
+                    <div class="theme-toggle">
+                        <button class="theme-btn theme-btn-snow active" onclick="setTheme('snow')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
+                        <button class="theme-btn theme-btn-carbon" onclick="setTheme('carbon')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+                    </div>
+                    <button class="user-menu"><div class="user-avatar">A</div><span class="user-name">Alex</span></button><a href="login.html" class="btn-logout" title="Logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></a>
+                    <button class="mobile-menu-btn" onclick="toggleMobileMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Edit Service Note</h1>
+                <a href="analytics.html">← Back to Analytics</a>
+            </div>
+
+            <div class="form-container">
+                <div class="success-message" id="successMessage">
+                    Service Note updated successfully! Redirecting...
+                </div>
+
+                <form id="serviceNoteForm" onsubmit="submitServiceNote(event)">
+                    <!-- Customer Information Section -->
+                    <div class="form-section">
+                        <h3>Customer Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customerName">Customer Name <span class="required">*</span></label>
+                                <input type="text" id="customerName" name="customerName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactNumber">Contact Number <span class="required">*</span></label>
+                                <input type="text" id="contactNumber" name="contactNumber" required>
+                            </div>
+                        </div>
+                        <div class="form-row full">
+                            <div class="form-group">
+                                <label for="email">Email <span class="required">*</span></label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Device Information Section -->
+                    <div class="form-section">
+                        <h3>Device Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="deviceModel">Device Model <span class="required">*</span></label>
+                                <input type="text" id="deviceModel" name="deviceModel" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="serialNumber">Serial Number <span class="required">*</span></label>
+                                <input type="text" id="serialNumber" name="serialNumber" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Problem Description Section -->
+                    <div class="form-section">
+                        <h3>Problem Description</h3>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="displayIssue" name="problemType" value="Display Issue">
+                                <label for="displayIssue">Display Issue</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="powerIssue" name="problemType" value="Power Issue">
+                                <label for="powerIssue">Power Issue</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="storageIssue" name="problemType" value="Storage Not Reading">
+                                <label for="storageIssue">Storage Not Reading</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="overheatIssue" name="problemType" value="Overheating">
+                                <label for="overheatIssue">Overheating</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="softwareIssue" name="problemType" value="Software Issue">
+                                <label for="softwareIssue">Software Issue</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="hardwareFailure" name="problemType" value="Hardware Failure">
+                                <label for="hardwareFailure">Hardware Failure</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Notes Section -->
+                    <div class="form-section">
+                        <h3>Additional Notes</h3>
+                        <div class="form-group">
+                            <label for="additionalNotes">Notes</label>
+                            <textarea id="additionalNotes" name="additionalNotes" placeholder="Enter any additional notes..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Actions Taken Section -->
+                    <div class="form-section">
+                        <h3>Actions Taken</h3>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="ramReplacement" name="actionTaken" value="RAM Replacement">
+                                <label for="ramReplacement">RAM Replacement</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="osInstallation" name="actionTaken" value="OS Installation">
+                                <label for="osInstallation">OS Installation</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="cableFix" name="actionTaken" value="Cable Fix">
+                                <label for="cableFix">Cable Fix</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="batteryReplacement" name="actionTaken" value="Battery Replacement">
+                                <label for="batteryReplacement">Battery Replacement</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="cleaning" name="actionTaken" value="Cleaning">
+                                <label for="cleaning">Cleaning</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Technician & Status Section -->
+                    <div class="form-section">
+                        <h3>Technician & Status</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="technicianName">Technician Name <span class="required">*</span></label>
+                                <input type="text" id="technicianName" name="technicianName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="receivedDate">Date <span class="required">*</span></label>
+                                <input type="date" id="receivedDate" name="receivedDate" required>
+                            </div>
+                        </div>
+                        <div class="form-row full">
+                            <div class="form-group">
+                                <label for="status">Status <span class="required">*</span></label>
+                                <select id="status" name="status" required>
+                                    <option value="">-- Select Status --</option>
+                                    <option value="Completed">Completed</option>
+                                    <option value="Processing">Processing</option>
+                                    <option value="Pending">Pending</option>
+                                    <option value="On Hold">On Hold</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="window.location.href='analytics.html'">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Update Service Note</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <footer class="footer"><p>&copy; 2026 Royaltech Solutions</p></footer>
+    </div>
+
+    <script src="templatemo-daynight-script.js"></script>
+    <script>
+        let editIndex = -1;
+
+        // Load service note data on page load
+        function loadServiceNoteData() {
+            const params = new URLSearchParams(window.location.search);
+            editIndex = parseInt(params.get('index'));
+
+            if (editIndex === -1 || isNaN(editIndex)) {
+                alert('Invalid service note ID');
+                window.location.href = 'analytics.html';
+                return;
+            }
+
+            const serviceNotes = JSON.parse(localStorage.getItem('serviceNotes') || '[]');
+            
+            if (editIndex >= serviceNotes.length) {
+                alert('Service note not found');
+                window.location.href = 'analytics.html';
+                return;
+            }
+
+            const note = serviceNotes[editIndex];
+
+            // Populate form fields with existing data
+            document.getElementById('customerName').value = note.customerName;
+            document.getElementById('contactNumber').value = note.contactNumber;
+            document.getElementById('email').value = note.email;
+            document.getElementById('deviceModel').value = note.deviceModel;
+            document.getElementById('serialNumber').value = note.serialNumber;
+            document.getElementById('additionalNotes').value = note.additionalNotes;
+            document.getElementById('technicianName').value = note.technicianName;
+            document.getElementById('receivedDate').value = note.receivedDate;
+            document.getElementById('status').value = note.status;
+
+            // Check previously selected problem types
+            if (note.problemTypes && note.problemTypes.length > 0) {
+                note.problemTypes.forEach(type => {
+                    const checkbox = document.querySelector(`input[name="problemType"][value="${type}"]`);
+                    if (checkbox) checkbox.checked = true;
+                });
+            }
+
+            // Check previously selected actions taken
+            if (note.actionsTaken && note.actionsTaken.length > 0) {
+                note.actionsTaken.forEach(action => {
+                    const checkbox = document.querySelector(`input[name="actionTaken"][value="${action}"]`);
+                    if (checkbox) checkbox.checked = true;
+                });
+            }
+        }
+
+        function submitServiceNote(event) {
+            event.preventDefault();
+
+            // Collect form data
+            const formData = {
+                customerName: document.getElementById('customerName').value,
+                contactNumber: document.getElementById('contactNumber').value,
+                email: document.getElementById('email').value,
+                deviceModel: document.getElementById('deviceModel').value,
+                serialNumber: document.getElementById('serialNumber').value,
+                problemTypes: Array.from(document.querySelectorAll('input[name="problemType"]:checked')).map(cb => cb.value),
+                additionalNotes: document.getElementById('additionalNotes').value,
+                actionsTaken: Array.from(document.querySelectorAll('input[name="actionTaken"]:checked')).map(cb => cb.value),
+                technicianName: document.getElementById('technicianName').value,
+                receivedDate: document.getElementById('receivedDate').value,
+                status: document.getElementById('status').value,
+                updatedAt: new Date().toISOString()
+            };
+
+            // Update service note in localStorage
+            let serviceNotes = JSON.parse(localStorage.getItem('serviceNotes') || '[]');
+            serviceNotes[editIndex] = { ...serviceNotes[editIndex], ...formData };
+            localStorage.setItem('serviceNotes', JSON.stringify(serviceNotes));
+
+            // Show success message
+            const successMsg = document.getElementById('successMessage');
+            successMsg.classList.add('show');
+
+            // Redirect after 2 seconds
+            setTimeout(() => {
+                window.location.href = 'analytics.html';
+            }, 2000);
+        }
+
+        // Load data when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            loadServiceNoteData();
+        });
+    </script>
+</body>
+</html>

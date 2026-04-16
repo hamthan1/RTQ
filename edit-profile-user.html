@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Team Member - Royaltech Solutions</title>
+    <script>if(localStorage.getItem("daynight-theme")==="carbon"){document.documentElement.classList.add("carbon");}</script>
+    <script>
+        // Check if user is logged in - redirect to login if not
+        if (!localStorage.getItem('rtq_currentUser')) {
+            window.location.href = 'login.html';
+        }
+    </script>
+    <link rel="stylesheet" href="templatemo-daynight-style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Navigation -->
+        <nav class="top-nav">
+            <div class="nav-container">
+                <div class="nav-left">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                        </div>
+                        Royaltech Solutions
+                    </a>
+                </div>
+                <div class="nav-right">
+                    <button class="btn-logout" title="Logout" onclick="Auth.logout()" style="background: none; border: none; cursor: pointer; padding: 0; display: flex; align-items: center;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                            <polyline points="16 17 21 12 16 7"/>
+                            <line x1="21" y1="12" x2="9" y2="12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="greeting">Edit Team Member</h1>
+                <p class="greeting-sub">Update team member information</p>
+            </div>
+
+            <div style="max-width: 600px; margin: 0 auto;">
+                <div class="card">
+                    <div id="success-message" style="padding: 1rem; margin-bottom: 1rem; background: #d1fae5; border: 1px solid #6ee7b7; border-radius: 8px; color: #065f46; display: none;">✓ Team member updated successfully!</div>
+                    
+                    <form onsubmit="handleMemberUpdate(event)">
+                        <div class="form-group">
+                            <label class="form-label">First Name</label>
+                            <input type="text" id="memberFirstName" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" id="memberLastName" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" id="memberEmail" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Username</label>
+                            <input type="text" id="memberUsername" class="form-input" disabled>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Job Title</label>
+                            <input type="text" id="memberJobTitle" class="form-input" placeholder="e.g., Network Engineer" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Bio</label>
+                            <textarea id="memberBio" class="form-input" style="min-height: 100px; resize: vertical;" placeholder="Tell us about this team member..."></textarea>
+                        </div>
+
+                        <div style="display: flex; gap: 1rem;">
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                            <a href="index.html" class="btn btn-secondary" style="text-decoration: none; text-align: center;">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Royaltech Solutions</p>
+        </footer>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        let currentUserId = null;
+
+        // Get user ID from URL
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            currentUserId = parseInt(params.get('id'));
+
+            if (!currentUserId) {
+                alert('Error: User not found');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            loadMemberData();
+        });
+
+        // Load member data
+        function loadMemberData() {
+            const users = Auth.getAllUsers();
+            const user = users.find(u => u.id === currentUserId);
+
+            if (!user) {
+                alert('Error: Team member not found');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            document.getElementById('memberFirstName').value = user.firstName || '';
+            document.getElementById('memberLastName').value = user.lastName || '';
+            document.getElementById('memberEmail').value = user.email || '';
+            document.getElementById('memberUsername').value = user.username || '';
+            document.getElementById('memberJobTitle').value = user.jobTitle || '';
+            document.getElementById('memberBio').value = user.bio || '';
+        }
+
+        // Handle member update
+        function handleMemberUpdate(event) {
+            event.preventDefault();
+
+            const firstName = document.getElementById('memberFirstName').value;
+            const lastName = document.getElementById('memberLastName').value;
+            const email = document.getElementById('memberEmail').value;
+            const jobTitle = document.getElementById('memberJobTitle').value;
+            const bio = document.getElementById('memberBio').value;
+
+            // Get all users and update the specific one
+            const users = Auth.getAllUsers();
+            const userIndex = users.findIndex(u => u.id === currentUserId);
+            
+            if (userIndex !== -1) {
+                users[userIndex] = {
+                    ...users[userIndex],
+                    firstName,
+                    lastName,
+                    email,
+                    jobTitle,
+                    bio
+                };
+
+                // Save to storage
+                if (Auth.saveUsers(users)) {
+                    // Show success message
+                    const successMsg = document.getElementById('success-message');
+                    successMsg.style.display = 'block';
+
+                    // Redirect to dashboard after 2 seconds
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 2000);
+                } else {
+                    alert('Failed to save changes');
+                }
+            } else {
+                alert('Error: Team member not found');
+            }
+        }
+    </script>
+</body>
+</html>

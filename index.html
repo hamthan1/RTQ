@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Royaltech Solutions</title>
+    <script>
+        // Prevent flash of white in dark mode - runs before CSS/page render
+        if (localStorage.getItem('daynight-theme') === 'carbon') {
+            document.documentElement.classList.add('carbon');
+        }
+        
+        // Check if user is logged in - redirect to login if not
+        if (!localStorage.getItem('rtq_currentUser')) {
+            window.location.href = 'login.html';
+        }
+    </script>
+    <link rel="stylesheet" href="templatemo-daynight-style.css">
+    <!--
+
+TemplateMo 608 DayNight Admin
+
+https://templatemo.com/tm-608-daynight-admin
+
+-->
+</head>
+<body>
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay"></div>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-header">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                </div>
+                Royaltech Solutions
+            </a>
+            <button class="mobile-menu-close" onclick="closeMobileMenu()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+        <nav class="mobile-menu-nav">
+            <a href="index.html" class="active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                </svg>
+                Dashboard
+            </a>
+            <a href="projects.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                </svg>
+                Projects
+            </a>
+
+            <a href="analytics.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="20" x2="18" y2="10"/>
+                    <line x1="12" y1="20" x2="12" y2="4"/>
+                    <line x1="6" y1="20" x2="6" y2="14"/>
+                </svg>
+                Analytics
+            </a>
+            <a href="settings.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+                Settings
+            </a>
+        </nav>
+        <div class="mobile-menu-footer">
+            <button class="mobile-logout-btn" onclick="Auth.logout()" style="background: none; border: none; cursor: pointer; padding: 0.5rem 0; color: inherit; font-size: inherit; font-family: inherit;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                Logout
+            </button>
+            <div class="theme-toggle">
+                <button class="theme-btn theme-btn-snow active" onclick="setTheme('snow')" title="Snow Edition">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <line x1="12" y1="1" x2="12" y2="3"/>
+                        <line x1="12" y1="21" x2="12" y2="23"/>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                        <line x1="1" y1="12" x2="3" y2="12"/>
+                        <line x1="21" y1="12" x2="23" y2="12"/>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                    </svg>
+                </button>
+                <button class="theme-btn theme-btn-carbon" onclick="setTheme('carbon')" title="Carbon Edition">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Top Navigation -->
+        <nav class="top-nav">
+            <div class="nav-container">
+                <div class="nav-left">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                        </div>
+                        Royaltech Solutions
+                    </a>
+                    <div class="nav-menu">
+                        <div class="nav-item">
+                            <a href="index.html" class="nav-link active">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                                </svg>
+                                Dashboard
+                            </a>
+                        </div>
+                        <div class="nav-item">
+                            <a href="projects.html" class="nav-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                                </svg>
+                                Projects
+                            </a>
+                        </div>
+
+                        <div class="nav-item">
+                            <a href="analytics.html" class="nav-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="18" y1="20" x2="18" y2="10"/>
+                                    <line x1="12" y1="20" x2="12" y2="4"/>
+                                    <line x1="6" y1="20" x2="6" y2="14"/>
+                                </svg>
+                                Analytics
+                            </a>
+                        </div>
+                        <div class="nav-item">
+                            <a href="settings.html" class="nav-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                                </svg>
+                                Settings
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-right">
+                    <div class="theme-toggle">
+                        <button class="theme-btn theme-btn-snow active" onclick="setTheme('snow')" title="Snow Edition">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="5"/>
+                                <line x1="12" y1="1" x2="12" y2="3"/>
+                                <line x1="12" y1="21" x2="12" y2="23"/>
+                                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                                <line x1="1" y1="12" x2="3" y2="12"/>
+                                <line x1="21" y1="12" x2="23" y2="12"/>
+                                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                            </svg>
+                        </button>
+                        <button class="theme-btn theme-btn-carbon" onclick="setTheme('carbon')" title="Carbon Edition">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <button class="user-menu">
+                        <div class="user-avatar">A</div>
+                        <span class="user-name">Alex</span>
+                    </button>
+                    <button class="btn-logout" title="Logout" onclick="Auth.logout()" style="background: none; border: none; cursor: pointer; padding: 0; display: flex; align-items: center;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                            <polyline points="16 17 21 12 16 7"/>
+                            <line x1="21" y1="12" x2="9" y2="12"/>
+                        </svg>
+                    </button>
+                    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12"/>
+                            <line x1="3" y1="6" x2="21" y2="6"/>
+                            <line x1="3" y1="18" x2="21" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="greeting" id="greeting">Good afternoon, Royaltech Team</h1>
+                <p class="greeting-sub">Here's what's happening with your team's projects today.</p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Completed Task</div>
+                    <div class="stat-value" id="completedCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Processing</div>
+                    <div class="stat-value" id="processingCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Pending</div>
+                    <div class="stat-value" id="pendingCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">On Hold</div>
+                    <div class="stat-value" id="onHoldCount">0</div>
+                </div>
+            </div>
+
+            <!-- Team Profiles Section -->
+            <div style="margin-bottom: 1.5rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h2 class="card-title" style="font-size: 1.5rem; margin: 0;">Team Members</h2>
+                    <div style="display: flex; gap: 0.75rem;">
+                        <a href="add-member.html" class="btn btn-primary" style="text-decoration: none;">+ Add</a>
+                        <button class="btn" style="background: #ef4444; color: white; border: none; cursor: pointer;" onclick="toggleDeleteMode()">🗑 Delete</button>
+                    </div>
+                </div>
+
+                <div id="deleteNotice" style="padding: 1rem; margin-bottom: 1rem; background: #fef3c7; border: 1px solid #fbbf24; border-radius: 8px; color: #92400e; display: none;">
+                    <strong>Delete Mode:</strong> Check the boxes next to team members you want to remove, then click "Remove Selected".
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;" id="teamMembersGrid">
+                
+            </div>
+
+            <!-- Two Column Layout -->
+            <div class="two-col">
+                <!-- Comparison Chart -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Weekly Jobs Report</h3>
+                            <p class="card-subtitle">PC repairs this week</p>
+                        </div>
+                        <div class="date-picker">
+                            <button class="date-btn active" onclick="setDateRange('7d', this)">7D</button>
+                            <button class="date-btn" onclick="setDateRange('30d', this)">30D</button>
+                            <button class="date-btn" onclick="setDateRange('90d', this)">90D</button>
+                            <button class="date-btn" onclick="setDateRange('12m', this)">12M</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <div class="chart-scroll">
+                            <div class="chart-scroll-inner">
+                                <div class="bar-chart" id="weeklyChart">
+                                    <div class="y-axis">
+                                        <span class="y-axis-label" id="yAxis5">5</span>
+                                        <span class="y-axis-label" id="yAxis4">4</span>
+                                        <span class="y-axis-label" id="yAxis3">3</span>
+                                        <span class="y-axis-label" id="yAxis2">2</span>
+                                        <span class="y-axis-label" id="yAxis1">1</span>
+                                        <span class="y-axis-label">0</span>
+                                    </div>
+                                    <div class="y-axis-lines">
+                                        <div class="y-axis-line"></div>
+                                        <div class="y-axis-line"></div>
+                                        <div class="y-axis-line"></div>
+                                        <div class="y-axis-line"></div>
+                                        <div class="y-axis-line"></div>
+                                        <div class="y-axis-line"></div>
+                                    </div>
+                                    <div id="weeklyBars"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <span class="legend-dot current" style="background: var(--success);"></span>
+                                Completed
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot current" style="background: var(--accent);"></span>
+                                Processing
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot current" style="background: var(--warning);"></span>
+                                Pending
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot current" style="background: var(--danger);"></span>
+                                On Hold
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Feed -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Recent Activity</h3>
+                            <p class="card-subtitle">Latest updates from your team</p>
+                        </div>
+                        <button class="btn btn-ghost">View All</button>
+                    </div>
+                    <div class="card-scroll">
+                        <div class="card-scroll-inner" style="min-width: 360px;">
+                            <div class="activity-feed">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Image Section -->
+            <div style="margin-top: 1.5rem; width: 100%;">
+                <div class="card" style="display: flex; align-items: center; justify-content: center; padding: 2rem; width: 100%;">
+                    <img src="RTQ.jpeg" alt="RTQ Logo" style="width: 100%; height: auto; background: transparent;">
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Royaltech Solutions</p>
+        </footer>
+    </div>
+
+    <script src="templatemo-daynight-script.js"></script>
+    <script src="user-profile.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        let currentDateRange = '7d';
+
+        // Load and display service notes counts on dashboard
+        function loadServiceNoteCounts() {
+            const serviceNotes = JSON.parse(localStorage.getItem('serviceNotes') || '[]');
+            
+            // Count by status
+            const counts = {
+                'Completed': 0,
+                'Processing': 0,
+                'Pending': 0,
+                'On Hold': 0
+            };
+            
+            serviceNotes.forEach(note => {
+                if (counts.hasOwnProperty(note.status)) {
+                    counts[note.status]++;
+                }
+            });
+            
+            // Update dashboard display
+            document.getElementById('completedCount').textContent = counts['Completed'];
+            document.getElementById('processingCount').textContent = counts['Processing'];
+            document.getElementById('pendingCount').textContent = counts['Pending'];
+            document.getElementById('onHoldCount').textContent = counts['On Hold'];
+            
+            // Load weekly chart
+            loadWeeklyChart();
+        }
+
+        // Load and display weekly jobs chart
+        function loadWeeklyChart() {
+            const serviceNotes = JSON.parse(localStorage.getItem('serviceNotes') || '[]');
+            const barsContainer = document.getElementById('weeklyBars');
+            
+            if (!barsContainer) return;
+            
+            barsContainer.innerHTML = '';
+
+            // Calculate date range
+            const today = new Date();
+            let startDate = new Date(today);
+            
+            let daysToShow = 7;
+            let dateFormat = 'ddd'; // Sun, Mon, etc
+            
+            if (currentDateRange === '30d') {
+                daysToShow = 30;
+                dateFormat = 'DD MMM'; // 01 Jan
+            } else if (currentDateRange === '90d') {
+                daysToShow = 90;
+                dateFormat = 'DD MMM';
+            } else if (currentDateRange === '12m') {
+                daysToShow = 52;
+                dateFormat = 'MMM'; // Jan, Feb, etc
+            }
+            
+            startDate.setDate(startDate.getDate() - (daysToShow - 1));
+
+            // Create data structure for each day/period
+            const dailyData = {};
+            let maxCount = 0;
+
+            // Get service notes and group by date
+            serviceNotes.forEach(note => {
+                const noteDate = new Date(note.receivedDate);
+                let dateKey = '';
+                
+                if (currentDateRange === '7d') {
+                    dateKey = noteDate.toLocaleDateString('en-US', { weekday: 'short' });
+                } else {
+                    dateKey = noteDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+                }
+
+                if (!dailyData[dateKey]) {
+                    dailyData[dateKey] = {
+                        'Completed': 0,
+                        'Processing': 0,
+                        'Pending': 0,
+                        'On Hold': 0,
+                        date: noteDate
+                    };
+                }
+
+                if (noteDate >= startDate && noteDate <= today) {
+                    if (dailyData[dateKey].hasOwnProperty(note.status)) {
+                        dailyData[dateKey][note.status]++;
+                        const total = Object.values(dailyData[dateKey]).reduce((a, b) => 
+                            typeof b === 'number' ? a + (b === parseInt(b) ? b : 0) : a, 0);
+                        maxCount = Math.max(maxCount, total);
+                    }
+                }
+            });
+
+            // Build bar groups
+            const dayLabels = [];
+            for (let i = 0; i < daysToShow; i++) {
+                const d = new Date(startDate);
+                d.setDate(d.getDate() + i);
+                let label = '';
+                
+                if (currentDateRange === '7d') {
+                    label = d.toLocaleDateString('en-US', { weekday: 'short' });
+                } else if (currentDateRange === '30d' || currentDateRange === '90d') {
+                    label = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+                } else {
+                    label = d.toLocaleDateString('en-US', { month: 'short' });
+                }
+                dayLabels.push(label);
+            }
+
+            // Remove duplicates for 30d, 90d, 12m
+            const uniqueLabels = [...new Set(dayLabels)];
+            
+            // Generate bars
+            uniqueLabels.forEach((label) => {
+                const data = dailyData[label] || {
+                    'Completed': 0,
+                    'Processing': 0,
+                    'Pending': 0,
+                    'On Hold': 0
+                };
+
+                const completed = data['Completed'] || 0;
+                const processing = data['Processing'] || 0;
+                const pending = data['Pending'] || 0;
+                const onHold = data['On Hold'] || 0;
+                const total = completed + processing + pending + onHold;
+
+                // Max height is 150px for visual representation
+                const totalHeight = maxCount > 0 ? (total / maxCount) * 150 : 0;
+                
+                // Calculate proportional heights for stacked bar
+                const completedHeight = maxCount > 0 ? (completed / maxCount) * 150 : 0;
+                const processingHeight = maxCount > 0 ? (processing / maxCount) * 150 : 0;
+                const pendingHeight = maxCount > 0 ? (pending / maxCount) * 150 : 0;
+                const onHoldHeight = maxCount > 0 ? (onHold / maxCount) * 150 : 0;
+
+                const barGroup = document.createElement('div');
+                barGroup.className = 'bar-group';
+                barGroup.style.cssText = 'display: flex; flex-direction: column; align-items: center; flex: 0 0 auto;';
+                
+                const barWrapper = document.createElement('div');
+                barWrapper.className = 'bar-wrapper';
+                barWrapper.style.cssText = `
+                    display: flex;
+                    flex-direction: column;
+                    width: 32px;
+                    height: 150px;
+                    background: var(--bg-surface);
+                    border-radius: 4px;
+                    overflow: hidden;
+                    position: relative;
+                `;
+
+                // Build stacked bar
+                if (completedHeight > 0) {
+                    const bar = document.createElement('div');
+                    bar.style.cssText = `height: ${completedHeight}px; background: var(--success); width: 100%;`;
+                    barWrapper.appendChild(bar);
+                }
+                if (processingHeight > 0) {
+                    const bar = document.createElement('div');
+                    bar.style.cssText = `height: ${processingHeight}px; background: var(--accent); width: 100%;`;
+                    barWrapper.appendChild(bar);
+                }
+                if (pendingHeight > 0) {
+                    const bar = document.createElement('div');
+                    bar.style.cssText = `height: ${pendingHeight}px; background: var(--warning); width: 100%;`;
+                    barWrapper.appendChild(bar);
+                }
+                if (onHoldHeight > 0) {
+                    const bar = document.createElement('div');
+                    bar.style.cssText = `height: ${onHoldHeight}px; background: var(--danger); width: 100%;`;
+                    barWrapper.appendChild(bar);
+                }
+
+                // Add tooltip on hover
+                barWrapper.title = `${label}\nCompleted: ${completed}\nProcessing: ${processing}\nPending: ${pending}\nOn Hold: ${onHold}`;
+                barWrapper.style.cursor = 'pointer';
+
+                barGroup.appendChild(barWrapper);
+                
+                const labelEl = document.createElement('span');
+                labelEl.className = 'bar-label';
+                labelEl.textContent = label;
+                labelEl.style.cssText = 'margin-top: 0.5rem; font-size: 0.75rem; text-align: center;';
+                barGroup.appendChild(labelEl);
+
+                barsContainer.appendChild(barGroup);
+            });
+
+            // Update max y-axis
+            const maxYAxis = Math.ceil(maxCount);
+            document.getElementById('yAxis5').textContent = maxYAxis;
+            document.getElementById('yAxis4').textContent = Math.ceil((maxYAxis * 4) / 5);
+            document.getElementById('yAxis3').textContent = Math.ceil((maxYAxis * 3) / 5);
+            document.getElementById('yAxis2').textContent = Math.ceil((maxYAxis * 2) / 5);
+            document.getElementById('yAxis1').textContent = Math.ceil((maxYAxis * 1) / 5);
+        }
+
+        // Set date range and reload chart
+        function setDateRange(range, button) {
+            currentDateRange = range;
+            
+            // Update active button
+            document.querySelectorAll('.date-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            if (button) button.classList.add('active');
+            
+            // Reload chart
+            loadWeeklyChart();
+        }
+
+        // Load counts when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            loadServiceNoteCounts();
+            loadTeamMembers();
+        });
+
+        // Reload every 5 seconds to update with new service notes
+        setInterval(loadServiceNoteCounts, 5000);
+
+        // TEAM MEMBERS MANAGEMENT
+        let isDeleteMode = false;
+
+        // Load and display team members
+        function loadTeamMembers() {
+            const users = Auth.getAllUsers();
+            const grid = document.getElementById('teamMembersGrid');
+            grid.innerHTML = '';
+
+            if (users.length === 0) {
+                grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 2rem; color: var(--text-secondary);">No team members yet. Click + Add to create one.</div>';
+                return;
+            }
+
+            users.forEach(user => {
+                const initial = user.firstName.charAt(0).toUpperCase();
+                const colors = ['var(--accent)', 'var(--success)', '#FF6B6B', '#FFA726', '#AB47BC'];
+                const colorIndex = Math.abs(user.id) % colors.length;
+                const bgColor = colors[colorIndex];
+
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.id = `member-${user.id}`;
+                card.style.position = 'relative';
+
+                let checkboxHTML = '';
+                if (isDeleteMode) {
+                    checkboxHTML = `
+                        <input type="checkbox" class="member-checkbox" data-user-id="${user.id}" 
+                               style="width: 18px; height: 18px; cursor: pointer; position: absolute; top: 12px; right: 12px;">
+                    `;
+                }
+
+                card.innerHTML = `
+                    ${checkboxHTML}
+                    <div style="display: flex; align-items: center; gap: 1.5rem; padding: 1rem 0; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color);">
+                        <div style="width: 60px; height: 60px; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: ${bgColor}; color: white; font-weight: 700;">${initial}</div>
+                        <div>
+                            <h3 class="card-title" style="margin: 0 0 0.25rem 0; font-size: 1.125rem;">${user.firstName} ${user.lastName}</h3>
+                            <p class="card-subtitle" style="margin: 0;">${user.jobTitle || 'Team Member'}</p>
+                        </div>
+                    </div>
+                    <div style="display: grid; gap: 1rem;">
+                        <div>
+                            <label style="display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); margin-bottom: 0.25rem;">Email</label>
+                            <p style="margin: 0; color: var(--text-primary); word-break: break-all;">${user.email}</p>
+                        </div>
+                        <div>
+                            <label style="display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); margin-bottom: 0.25rem;">Bio</label>
+                            <p style="margin: 0; color: var(--text-primary); font-size: 0.9375rem; line-height: 1.5;">${user.bio || 'Royaltech team member'}</p>
+                        </div>
+                    </div>
+                    ${!isDeleteMode ? `<a href="edit-profile-user.html?id=${user.id}" style="display: inline-block; margin-top: 1.5rem; padding: 0.625rem 1rem; background: ${bgColor}; color: white; border-radius: 6px; text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: opacity 0.2s;">Edit Profile</a>` : ''}
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Toggle delete mode
+        function toggleDeleteMode() {
+            isDeleteMode = !isDeleteMode;
+            const deleteNotice = document.getElementById('deleteNotice');
+            const deleteBtn = document.querySelector('[onclick="toggleDeleteMode()"]');
+            
+            if (isDeleteMode) {
+                deleteNotice.style.display = 'block';
+                deleteBtn.style.background = '#10b981';
+                deleteBtn.textContent = '✓ Remove Selected';
+                deleteBtn.onclick = removeSelectedMembers;
+            } else {
+                deleteNotice.style.display = 'none';
+                deleteBtn.style.background = '#ef4444';
+                deleteBtn.textContent = '🗑 Delete';
+                deleteBtn.onclick = toggleDeleteMode;
+            }
+            
+            loadTeamMembers();
+        }
+
+        // Remove selected members
+        function removeSelectedMembers() {
+            const checkboxes = document.querySelectorAll('.member-checkbox:checked');
+            
+            if (checkboxes.length === 0) {
+                alert('Please select at least one team member to remove');
+                return;
+            }
+
+            if (!confirm(`Remove ${checkboxes.length} team member(s)? This cannot be undone.`)) {
+                return;
+            }
+
+            // Get IDs to delete
+            const idsToDelete = Array.from(checkboxes).map(cb => parseInt(cb.dataset.userId));
+
+            // Get all users and filter out the deleted ones
+            const users = Auth.getAllUsers();
+            const filteredUsers = users.filter(u => !idsToDelete.includes(u.id));
+
+            // Save updated users
+            if (Auth.saveUsers(filteredUsers)) {
+                isDeleteMode = false;
+                loadTeamMembers();
+                const deleteNotice = document.getElementById('deleteNotice');
+                deleteNotice.style.display = 'none';
+                const deleteBtn = document.querySelector('[onclick="removeSelectedMembers()"]');
+                if (deleteBtn) {
+                    deleteBtn.style.background = '#ef4444';
+                    deleteBtn.textContent = '🗑 Delete';
+                    deleteBtn.onclick = toggleDeleteMode;
+                }
+                alert('Team member(s) removed successfully!');
+            } else {
+                alert('Failed to remove team member(s)');
+            }
+        }
+    </script>
+</body>
+</html>
